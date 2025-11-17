@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}구매 내역 검색{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        <h2 class="mb-0"><i class="bi bi-search"></i> 구매 내역 검색</h2>
+    </div>
+    <div class="card-body">
+        <form method="GET">
+            <div class="input-group input-group-lg">
+                <input type="text" class="form-control" name="user_name" placeholder="구매자 이름을 입력하세요" value="{{ user_name|default:'' }}">
+                <button class="btn btn-primary" type="submit">검색</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if user_name %}
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h3 class="mb-0">'{{ user_name }}'님의 구매 내역</h3>
+    </div>
+    <div class="card-body">
+        {% if tickets %}
+        <div class="list-group">
+            {% for ticket in tickets %}
+            <div class="list-group-item list-group-item-action flex-column align-items-start">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1 text-primary">
+                        {% if ticket.round %}
+                        제 {{ ticket.round.round_number }}회차
+                        {% else %}
+                        (회차 미지정)
+                        {% endif %}
+                    </h5>
+                    <small>{{ ticket.created_at|date:"Y.m.d H:i" }}</hsmall>
+                </div>
+                <p class="mb-1">
+                    <strong>선택 번호:</strong>
+                    {% for num in ticket.selected_numbers %}
+                    <span class="badge bg-secondary rounded-pill">{{ num }}</span>
+                    {% endfor %}
+                </p>
+                <small>
+                    <strong>결과:</strong> 
+                    {% if "등" in ticket.match_rank %}
+                    <span class="fw-bold text-danger">{{ ticket.match_rank }}</span>
+                    {% elif "미당첨" == ticket.match_rank %}
+                    <span class="fw-bold text-muted">{{ ticket.match_rank }}</span>
+                    {% else %}
+                    <span class="fw-bold text-info">{{ ticket.match_rank }}</span>
+                    {% endif %}
+                </small>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">검색된 구매 내역이 없음</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

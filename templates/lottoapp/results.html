@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}로또 당첨 결과{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h2 class="mb-0"><i class="bi bi-search"></i> 구매 결과 확인</h2>
+    </div>
+    <div class="card-body p-4">
+
+        <h3 class="mb-3">
+            <span class="fw-bold">{{ ticket.user_name }}</span>님의 
+            <span class="text-primary">
+                {% if ticket.round %}
+                제 {{ ticket.round.round_number }}회차
+                {% else %}
+                (회차 미지정)
+                {% endif %}
+            </span>
+            티켓
+        </h3>
+
+        <div class="alert alert-secondary text-center">
+            <h4 class="mb-0">내 선택 번호</h4>
+            <div class="d-flex justify-content-center mt-2">
+                {% for num in ticket.selected_numbers %}
+                <span class="badge bg-primary rounded-pill fs-4 m-1" style="width: 2.5em;">{{ num }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if ticket.match_rank == "미추첨" %}
+            <div class="alert alert-info text-center mt-4">
+                <h3 class="alert-heading"><i class="bi bi-clock-history"></i> 미추첨</h3>
+                <p class="fs-5 mb-0">당첨 번호가 추첨되지 않음</p>
+            </div>
+        {% else %}
+            <div class="alert alert-light border text-center mt-4">
+                <h4 class="mb-0">당첨 번호</h4>
+                <div class="d-flex justify-content-center align-items-center mt-2">
+                    {% for num in winning_data.numbers %}
+                    <span class="badge bg-success rounded-pill fs-4 m-1" style="width: 2.5em;">{{ num }}</span>
+                    {% endfor %}
+                    <i class="bi bi-plus-lg mx-2"></i>
+                    
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                {% if "등" in ticket.match_rank %}
+                <h1 class="display-3 fw-bold text-danger"> {{ ticket.match_rank }} 당첨! </h1>
+                <p class="fs-4">축하합니다!</p>
+                {% else %}
+                <h1 class="display-3 fw-bold text-muted"> {{ ticket.match_rank }} </h1>
+                <p class="fs-4">다음 기회에</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <hr class="my-4">
+        <div class="text-center">
+            <a href="{% url 'purchase_ticket' %}" class="btn btn-primary btn-lg me-2">
+                <i class="bi bi-ticket-perforated"></i> 새 로또 구매하기
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-house"></i> 홈으로
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

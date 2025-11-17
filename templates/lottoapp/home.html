@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Lotto - 홈{% endblock %}
+
+{% block content %}
+<div class="text-center p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-4 fw-bold">로또 판매 사이트</h1>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body p-5">
+                <i class="bi bi-ticket-perforated fs-1 text-primary"></i>
+                <h2 class="card-title mt-3">일반 사용자 페이지</h2>
+                <p class="card-text">자동 또는 수동으로 구매</p>
+                <a href="{% url 'purchase_ticket' %}" class="btn btn-primary btn-lg mt-3">
+                    구매 페이지로 이동 <i class="bi bi-arrow-right-circle"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body p-5">
+                <i class="bi bi-shield-lock fs-1 text-success"></i>
+                <h2 class="card-title mt-3">관리자 페이지</h2>
+                <p class="card-text">로또 회차 관리 및 당첨 번호 추첨</p>
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-success btn-lg mt-3">
+                    대시보드로 이동 <i class="bi bi-box-arrow-in-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

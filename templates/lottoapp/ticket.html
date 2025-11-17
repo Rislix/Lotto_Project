@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}로또 번호 구매{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h2 class="mb-0"><i class="bi bi-pencil-square"></i> 
+            {% if latest_round %}
+                제 {{ latest_round.round_number }}회차
+            {% endif %}
+            로또 구매하기
+        </h2>
+    </div>
+    <div class="card-body p-4">
+        
+        {% if not latest_round %}
+            <div class="alert alert-warning" role="alert">
+                <h4 class="alert-heading">구매 불가</h4>
+                <p>현재 구매 가능한 회차가 없음</p>
+                <hr>
+                <a href="{% url 'home' %}" class="btn btn-warning">홈으로 돌아가기</a>
+            </div>
+        {% else %}
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                <strong>오류:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="user_name" class="form-label fs-5">구매자 이름</label>
+                    <input type="text" class="form-control form-control-lg" id="user_name" name="user_name" required>
+                </div>
+                
+                <hr class="my-4">
+
+                <h3 class="fs-5 mb-3">수동 번호 선택 (6개)</h3>
+                <div class="row g-2 mb-3" id="manual-inputs">
+                    {% for i in "123456" %}
+                    <div class="col-2">
+                        <input type="number" class="form-control text-center manual-number" name="manual_numbers" min="1" max="45">
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" name="action" value="manual" class="btn btn-success btn-lg me-2">
+                    <i class="bi bi-check-circle"></i> 수동 구매
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="clear-manual">번호 지우기</button>
+                
+                <hr class="my-4">
+
+                <h3 class="fs-5 mb-3">자동 번호 생성</h3>
+                <p class="text-muted">자동으로 6개의 번호를 생성</p>
+                <button type="submit" name="action" value="auto" class="btn btn-info btn-lg text-white">
+                    <i class="bi bi-magic"></i> 자동 구매
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 수동 입력 필드 자동 포커스 이동
+    const inputs = document.querySelectorAll('.manual-number');
+    inputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+            if (e.target.value.length === 2 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+    });
+
+    // 번호 지우기 버튼
+    document.getElementById('clear-manual').addEventListener('click', () => {
+        inputs.forEach(input => input.value = '');
+        inputs[0].focus();
+    });
+</script>
+{% endblock %}
